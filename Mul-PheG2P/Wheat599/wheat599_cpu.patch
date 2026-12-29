@@ -1,0 +1,50 @@
+--- a/modules/direct.py
++++ b/modules/direct.py
+@@ -16,9 +16,9 @@
+     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+     
+     Y = phe[target_trait].values
+-    Y = np.nan_to_num(Y, nan=np.nanmean(Y))
+-    scaler_y = MinMaxScaler()
+-    Y_scaled = scaler_y.fit_transform(Y.reshape(-1, 1)).flatten()
++    Y = np.nan_to_num(Y, nan=np.nanmean(Y[train_idx]))
++    scaler_y = MinMaxScaler().fit(Y[train_idx].reshape(-1, 1))
++    Y_scaled = scaler_y.transform(Y.reshape(-1, 1)).flatten()
+     
+     
+     dataset = SNPDataset(snp, Y_scaled)
+@@ -97,8 +97,8 @@
+             if corr > best_score:
+                 best_score = corr
+                 
+-                best_model_state = {k: v.cpu() for k, v in model.state_dict().items()}
+-                best_head_state = {k: v.cpu() for k, v in head.state_dict().items()}
++                best_model_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
++                best_head_state = {k: v.detach().cpu().clone() for k, v in head.state_dict().items()}
+     
+     print(f"[Direct Baseline] Best Val Pearson: {best_score:.4f}")
+     
+--- a/modules/pretrain.py
++++ b/modules/pretrain.py
+@@ -146,8 +146,8 @@
+             
+             if avg_val_loss < best_val_loss:
+                 best_val_loss = avg_val_loss
+-                best_model_state = {k: v.cpu() for k, v in model.state_dict().items()}
+-                best_head_state = {k: v.cpu() for k, v in head.state_dict().items()}
++                best_model_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
++                best_head_state = {k: v.detach().cpu().clone() for k, v in head.state_dict().items()}
+ 
+             if (epoch + 1) % 10 == 0:
+                 print(f"  [Epoch {epoch+1:03d}/{pretrain_epoch}] Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}")
+--- a/modules/fusion.py
++++ b/modules/fusion.py
+@@ -192,7 +192,7 @@
+ 
+         if m["pearson"] > best["pearson"]:
+             best.update(m); best["epoch"] = epoch + 1
+-            best_state = {k: v.cpu() for k, v in fusion.state_dict().items()}
++            best_state = {k: v.detach().cpu().clone() for k, v in fusion.state_dict().items()}
+             torch.save(best_state, os.path.join(out_dir, "fusion_model_embedding.pth"))
+             wait = 0
+ 

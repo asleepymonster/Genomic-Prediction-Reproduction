@@ -1,0 +1,66 @@
+{
+  "experiment": "Wheat599 Env4 full RAGP",
+  "test_pearson_r": 0.5840636491775513,
+  "paper_pearson_r": 0.7482,
+  "difference_from_paper": -0.1641363508224487,
+  "test_evaluation_epoch": 15,
+  "test_evaluation_count": 1,
+  "early_stopping": false,
+  "validation_set": false,
+  "train_samples": 479,
+  "test_samples": 120,
+  "marker_count": 1279,
+  "marker_encoding": "binary DArT, 0/1",
+  "pca_fit_samples": "training only",
+  "pca_dimensions": 235,
+  "pca_variance_threshold": 0.95,
+  "pca_variance_explained": 0.9500172737919274,
+  "hidden_dimension": 1500,
+  "split_seed": 66,
+  "torch_seed": 3407,
+  "learning_rate": 0.001,
+  "lr_exponential_gamma": 0.95,
+  "batch_size": 128,
+  "beta": 0.4,
+  "contrastive_weight": 0.010000000000000002,
+  "contrastive_negative_weight": 1.0,
+  "temperature": 1.0,
+  "retrieval_k": 5,
+  "positive_pairs_per_query": 5,
+  "negative_pairs_per_query": 5,
+  "device": "cpu",
+  "gpu_count": 0,
+  "threads": 4,
+  "preprocessing_seconds": 0.16192460001911968,
+  "training_seconds": 6.844818800047506,
+  "evaluation_seconds_including_csv_export": 0.026087700040079653,
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.7.1+cpu",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.2.3"
+  },
+  "data_source": {
+    "repository": "https://github.com/l00907l/RAGP",
+    "commit": "85675b1e8054fe3e91fdb3e974150f1dde81eee3",
+    "inputs": {
+      "wheat599_X.pkl.csv": {
+        "repository_path": "example-data/wheat599/SNP_origin/wheat599_X.pkl.csv",
+        "git_blob_sha1": "951211dcd514a342b4d806f02560192fe2514472",
+        "sha256": "af4c43b89c99517869ff4be56ee74cd379f57febb370683e98fad3c937f3ca96"
+      },
+      "wheat4.Y": {
+        "repository_path": "example-data/wheat599/SNP_origin/wheat4.Y",
+        "git_blob_sha1": "e931f92b57ed7b4acc98757dabb60a001e234f37",
+        "sha256": "60593665a96c23511ef2d1bfca8753c777782a7ff03ac261480e9f8d6968d26d"
+      },
+      "config_wheat599.json": {
+        "repository_path": "RAGP/config/config_wheat599.json",
+        "git_blob_sha1": "0a38bc899253c22c80bfd15a4623568ca5898d05",
+        "sha256": "2f20aad7bec15ce1d9898916b0048a488c26ec10f9538da5faa406a4612e2e51"
+      }
+    }
+  }
+}

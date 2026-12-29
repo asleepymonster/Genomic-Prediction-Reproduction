@@ -1,0 +1,14 @@
+{
+  "n_test": 400,
+  "fusion_inference_sha256": "ed91478afcccfb949ed9781beb76d085bb617a50fef93034887efdc6cf1232db",
+  "max_absolute_difference": {
+    "TGW_predicted_raw": 1.4510681152213323e-06,
+    "TGW_predicted_calibrated": 8.071224212868877e-07,
+    "weight_TGW": 1.5349021909027982e-07,
+    "weight_TW": 4.8969116206443175e-08,
+    "weight_GrL": 6.380531311633852e-08,
+    "weight_GrW": 2.2380870816351983e-08,
+    "weight_GrH": 6.225925444636182e-08,
+    "weight_GrP": 4.670410155838134e-08
+  }
+}

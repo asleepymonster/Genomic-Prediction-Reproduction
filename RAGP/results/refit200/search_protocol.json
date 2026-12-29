@@ -1,0 +1,92 @@
+{
+  "sampler": "Optuna multivariate TPE",
+  "optuna_version": "5.1.0",
+  "completed_distinct_trials": 200,
+  "startup_completed_trials": 1,
+  "default_parameters": {
+    "learning_rate": 0.001,
+    "gamma": 0.95,
+    "batch_size": 128,
+    "hidden_size": 1500,
+    "blocks": 3,
+    "dropout": 0.5,
+    "pca_variance": 0.95,
+    "beta": 0.4,
+    "k": 5,
+    "temperature": 1.0,
+    "auxiliary_weight": 0.01,
+    "negative_weight": 1.0
+  },
+  "search_space": {
+    "learning_rate": [
+      0.0003,
+      0.0007,
+      0.001,
+      0.002
+    ],
+    "gamma": [
+      0.92,
+      0.95,
+      0.98
+    ],
+    "batch_size": [
+      64,
+      128,
+      192
+    ],
+    "hidden_size": [
+      512,
+      1024,
+      1500
+    ],
+    "blocks": [
+      2,
+      3,
+      4
+    ],
+    "dropout": [
+      0.25,
+      0.4,
+      0.5,
+      0.65
+    ],
+    "beta": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "k": [
+      3,
+      5,
+      8,
+      10
+    ],
+    "temperature": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "auxiliary_weight": [
+      0.003,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "negative_weight": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  },
+  "fixed_parameters": {
+    "pca_variance": 0.95
+  },
+  "model_and_sampler_seed": 3407,
+  "validation_split_seed": 2026,
+  "test_split_seed": 66,
+  "min_epochs": 15,
+  "max_epochs": 45,
+  "min_delta_pcc": 0.0001,
+  "patience_epochs": 8
+}

@@ -1,0 +1,18 @@
+{
+  "experiment": "Wheat599 Env4 RAGP, 200 trials and full refit",
+  "test_pearson_r": 0.6230411529541016,
+  "test_evaluation_count": 1,
+  "test_samples": 120,
+  "selected_trial": 153,
+  "selected_epoch": 19,
+  "selected_validation_pcc": 0.5016055961115747,
+  "default_epoch_15_validation_pcc": 0.3504558039300376,
+  "default_early_stopping_validation_pcc": 0.35468812771198166,
+  "refit_training_samples": 479,
+  "paper_pearson_r": 0.7482,
+  "previous_fixed_epoch_test_pcc": 0.5840636491775513,
+  "previous_tuned_test_pcc": 0.5810281038284302,
+  "difference_from_paper": -0.1251588470458984,
+  "difference_from_previous_fixed_epoch": 0.03897750377655029,
+  "difference_from_previous_tuned": 0.04201304912567139
+}

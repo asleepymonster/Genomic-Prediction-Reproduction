@@ -1,0 +1,62 @@
+{
+  "dataset_revision": "fdf01dec7c4ec5424d34cb5cbcdf1618ec8dfc96",
+  "genotype_shape": [
+    2000,
+    33709
+  ],
+  "genotype_nan": 0,
+  "genotype_inf": 0,
+  "genotype_ones": 39742730,
+  "phenotype_headers": {
+    "TGW": "tkw",
+    "TW": "testw",
+    "GrL": "length",
+    "GrW": "width",
+    "GrH": "Hard",
+    "GrP": "Prot"
+  },
+  "phenotype_nan": {
+    "TGW": 0,
+    "TW": 0,
+    "GrL": 0,
+    "GrW": 0,
+    "GrH": 0,
+    "GrP": 0
+  },
+  "phenotype_inf": {
+    "TGW": 0,
+    "TW": 0,
+    "GrL": 0,
+    "GrW": 0,
+    "GrH": 0,
+    "GrP": 0
+  },
+  "phenotype_mean": {
+    "TGW": -6.9999970264689184e-12,
+    "TW": 1.4499992317951183e-11,
+    "GrL": 8.99999719194966e-12,
+    "GrW": -8.000029083632398e-12,
+    "GrH": -3.799999603870674e-11,
+    "GrP": -6.500009419596608e-12
+  },
+  "phenotype_sample_sd": {
+    "TGW": 1.0000000000479343,
+    "TW": 0.999999999997085,
+    "GrL": 1.0000000000112743,
+    "GrW": 1.0000000000056988,
+    "GrH": 0.9999999999940098,
+    "GrP": 1.0000000000046378
+  },
+  "source_sha256": {
+    "2000gene.pkl": "22c926cc03289028d4f9a523478c12fdee9bac905b0f917c6462e71cac9675dc",
+    "2000_1_phe.txt": "3b5e0c6cea3fe78da0cd98f572f4c3afc17acff0a5c2230d63655872443ac7b6",
+    "2000_2_phe.txt": "66f6442c0a214f711bbe04e132383fb94d0263bfc1d546c6ff6dfa1a91398937",
+    "2000_3_phe.txt": "61f1fe26fc215368be6dd4ce9397175c472d4584b4a594186a7c8d45757c4b4c",
+    "2000_4_phe.txt": "47df197dc200d657f9af2d3440eae769e6a7688f14ae18e89162766ff71fd2b2",
+    "2000_5_phe.txt": "a779eedf576e381800b627557f1bbe76e1cf15d916ddef963d32279781befb80",
+    "2000_6_phe.txt": "efd5de7e3c065b246df85f0e90af876fd62ade7a3e5f4c5934ef413936161818"
+  },
+  "sample_alignment": "Original row order preserved across files from the same DNNGP release. Phenotype files do not provide separate sample IDs.",
+  "additional_marker_filtering": "none",
+  "additional_phenotype_scaling_before_pretraining": "none"
+}

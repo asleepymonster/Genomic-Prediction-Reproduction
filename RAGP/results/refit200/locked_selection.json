@@ -1,0 +1,80 @@
+{
+  "selected": {
+    "best_validation_pcc": 0.5016055961115747,
+    "best_epoch": 19,
+    "epochs_ran": 27,
+    "epoch_15_validation_pcc": 0.48013573596963477,
+    "trial": 153,
+    "phase": "tpe",
+    "seconds": 2.517128999985289,
+    "parameters": {
+      "learning_rate": 0.0003,
+      "gamma": 0.92,
+      "batch_size": 64,
+      "hidden_size": 512,
+      "blocks": 2,
+      "dropout": 0.25,
+      "pca_variance": 0.95,
+      "beta": 0.2,
+      "k": 5,
+      "temperature": 2.0,
+      "auxiliary_weight": 0.1,
+      "negative_weight": 0.5
+    },
+    "pca_dimensions": 205,
+    "pca_variance_explained": 0.9502363289731923
+  },
+  "default_trial": {
+    "best_validation_pcc": 0.35468812771198166,
+    "best_epoch": 14,
+    "epochs_ran": 22,
+    "epoch_15_validation_pcc": 0.3504558039300376,
+    "trial": 1,
+    "phase": "default",
+    "seconds": 8.783974899968598
+  },
+  "completed_trials": 200,
+  "duplicates_skipped": 117,
+  "search_seconds": 377.02062740002293,
+  "split_sizes": {
+    "train": 383,
+    "validation": 96,
+    "test": 120
+  },
+  "reference_pool": "training split only",
+  "cpu_threads": 4,
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.7.1+cpu",
+    "scikit_learn": "1.6.1",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "optuna": "5.1.0"
+  },
+  "data_source": {
+    "repository_commit": "85675b1e8054fe3e91fdb3e974150f1dde81eee3",
+    "inputs": {
+      "wheat599_X.pkl.csv": {
+        "repository_path": "example-data/wheat599/SNP_origin/wheat599_X.pkl.csv",
+        "git_blob_sha1": "951211dcd514a342b4d806f02560192fe2514472",
+        "sha256": "af4c43b89c99517869ff4be56ee74cd379f57febb370683e98fad3c937f3ca96"
+      },
+      "wheat4.Y": {
+        "repository_path": "example-data/wheat599/SNP_origin/wheat4.Y",
+        "git_blob_sha1": "e931f92b57ed7b4acc98757dabb60a001e234f37",
+        "sha256": "60593665a96c23511ef2d1bfca8753c777782a7ff03ac261480e9f8d6968d26d"
+      },
+      "config_wheat599.json": {
+        "repository_path": "RAGP/config/config_wheat599.json",
+        "git_blob_sha1": "0a38bc899253c22c80bfd15a4623568ca5898d05",
+        "sha256": "2f20aad7bec15ce1d9898916b0048a488c26ec10f9538da5faa406a4612e2e51"
+      }
+    }
+  },
+  "artifact_sha256": {
+    "selected_model.pt": "722cf5f1677cf32f375dbd31624aa3b469ec2fae0b77e99c200821bd7166df5b",
+    "selected_preprocessing.npz": "502573ea16ebe0191699e830017f93d6a59e36cef903b3131ae9651d155671ab",
+    "split_indices.csv": "bdfc95ae63faa2db1de69c1551ae04cca838650827478577efad2763251a292a",
+    "trials.csv": "323744b1595401cbc02fed8a1c6b5ea1a0f3b39d7f0c5013772e7b8ee7ad2cd1"
+  }
+}

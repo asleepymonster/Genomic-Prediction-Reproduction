@@ -1,0 +1,90 @@
+--- a/modules/pretrain.py
++++ b/modules/pretrain.py
+@@ -52,7 +52,7 @@
+     hidden_dim     = args['hidden_dim']
+     
+     out_dir        = args.get('output', './outputs/pretrain')
+-    device         = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device         = args.get("device", torch.device("cuda" if torch.cuda.is_available() else "cpu"))
+ 
+     print(f"\n[Pretrain] Using strictly provided train_idx ({len(train_idx)}) and val_idx ({len(val_idx)})")
+     
+@@ -146,8 +146,8 @@
+             
+             if avg_val_loss < best_val_loss:
+                 best_val_loss = avg_val_loss
+-                best_model_state = {k: v.cpu() for k, v in model.state_dict().items()}
+-                best_head_state = {k: v.cpu() for k, v in head.state_dict().items()}
++                best_model_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
++                best_head_state = {k: v.detach().cpu().clone() for k, v in head.state_dict().items()}
+ 
+             if (epoch + 1) % 10 == 0:
+                 print(f"  [Epoch {epoch+1:03d}/{pretrain_epoch}] Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}")
+--- a/modules/fusion.py
++++ b/modules/fusion.py
+@@ -80,11 +80,13 @@
+ 
+ def _build_embeddings(encoders: List[nn.Module], snp: np.ndarray, idx: np.ndarray,
+                       device) -> torch.Tensor:
+-    X = _to_input_tensor(snp[idx], device)
++    batches = []
+     with torch.no_grad():
+-        feats = [enc(X) for enc in encoders]  # each: [B, H]
+-    emb = torch.stack(feats, dim=1)           # [B, T, H]
+-    return emb
++        for start in range(0, len(idx), 32):
++            X = _to_input_tensor(snp[idx[start:start + 32]], device)
++            feats = [enc(X) for enc in encoders]
++            batches.append(torch.stack(feats, dim=1))
++    return torch.cat(batches, dim=0)
+ 
+ # ================================ Embedding Fusion Model ================================
+ 
+@@ -118,7 +120,7 @@
+ # ================================ 1. Embedding Fusion Strategy ================================
+ 
+ def train_embedding_fusion_grouped(snp, phe, target_trait, source_traits, train_idx, val_idx, test_idx, args):
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device = args.get("device", torch.device("cuda" if torch.cuda.is_available() else "cpu"))
+     
+     # Extract parameters
+     lr            = float(args.get("lr", 1e-3))
+@@ -192,7 +194,7 @@
+ 
+         if m["pearson"] > best["pearson"]:
+             best.update(m); best["epoch"] = epoch + 1
+-            best_state = {k: v.cpu() for k, v in fusion.state_dict().items()}
++            best_state = {k: v.detach().cpu().clone() for k, v in fusion.state_dict().items()}
+             torch.save(best_state, os.path.join(out_dir, "fusion_model_embedding.pth"))
+             wait = 0
+ 
+@@ -217,7 +219,7 @@
+         fusion.load_state_dict(best_state)
+     fusion.eval()
+     with torch.no_grad():
+-        pred_test_s, _ = fusion(emb_test)
++        pred_test_s, test_weights = fusion(emb_test)
+         
+     y_pred_test = scaler_y.inverse_transform(pred_test_s.detach().cpu().numpy().reshape(-1, 1)).ravel()
+     y_true_test = y_test_raw
+@@ -231,6 +233,11 @@
+         y_pred_test_cal = y_pred_test.copy()
+         test_cal = test_raw
+ 
++    prediction_table = pd.DataFrame({"sample_row": test_idx + 1, "TGW_observed": y_true_test, "TGW_predicted_raw": y_pred_test, "TGW_predicted_calibrated": y_pred_test_cal})
++    for index, trait in enumerate(source_traits):
++        prediction_table["weight_" + trait] = test_weights[:, index].detach().cpu().numpy()
++    prediction_table.to_csv(os.path.join(out_dir, "test_predictions.csv"), index=False)
++    torch.save({"state_dict": best_state, "calibration": best_calib, "scaler_y": scaler_y, "source_traits": source_traits, "target_trait": target_trait}, os.path.join(out_dir, "fusion_inference.pth"))
+     print(f"[Embedding Fusion] Test Metrics - Pearson: {test_cal['pearson']:.4f}, R2: {test_cal['r2']:.4f}, MAE: {test_cal['mae']:.4f}, RMSE: {test_cal['rmse']:.4f}")
+ 
+     # Save final results
+@@ -339,7 +346,7 @@
+     return X_train_oof, X_val_pred, X_test_pred
+ 
+ def train_oof_stacking_grouped(snp, phe, target_trait, source_traits, train_idx, val_idx, test_idx, args):
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device = args.get("device", torch.device("cuda" if torch.cuda.is_available() else "cpu"))
+     out_dir = args.get("output", "./outputs/pretrain")
+     _ensure_dir(out_dir)
+ 

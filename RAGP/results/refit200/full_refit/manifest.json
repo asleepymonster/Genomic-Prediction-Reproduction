@@ -1,0 +1,33 @@
+{
+  "selected_trial": 153,
+  "fixed_epochs": 19,
+  "model_seed": 3407,
+  "parameters": {
+    "learning_rate": 0.0003,
+    "gamma": 0.92,
+    "batch_size": 64,
+    "hidden_size": 512,
+    "blocks": 2,
+    "dropout": 0.25,
+    "pca_variance": 0.95,
+    "beta": 0.2,
+    "k": 5,
+    "temperature": 2.0,
+    "auxiliary_weight": 0.1,
+    "negative_weight": 0.5
+  },
+  "trained_from_scratch": true,
+  "early_stopping": false,
+  "refit_training_samples": 479,
+  "reference_pool_samples": 479,
+  "heldout_test_samples": 120,
+  "pca_dimensions": 235,
+  "pca_variance_explained": 0.9500172737919274,
+  "elapsed_seconds": 4.951669599977322,
+  "selection_sha256": "ce71fce3d2d508d0908854469657e377ac690ae80092499ee409259ccd8e333f",
+  "artifacts_sha256": {
+    "model.pt": "ec830bcc221502ef8f0c8926d1be783faa26891321486df8ab9c4fac1d33bb6c",
+    "preprocessing.npz": "91353f6c1f9d7346223780d546d6a8d92cbaf9a92cee96be8bf9eb700a1d2232",
+    "training_log.csv": "2297975fd5ea86baeccc3c3857ebfdd8be9f84bb374cc4a1febbc189c2496ac6"
+  }
+}
