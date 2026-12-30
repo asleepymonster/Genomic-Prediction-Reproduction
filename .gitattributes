@@ -1,3 +1,4 @@
+# 保留原始换行符，避免 Git 自动转换实验文件的行尾。
 * -text
 *.png binary
 *.py diff=python
