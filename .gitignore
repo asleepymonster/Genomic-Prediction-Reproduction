@@ -1,3 +1,4 @@
+# Python 环境、缓存与日志
 __pycache__/
 *.py[cod]
 .venv/
@@ -6,6 +7,8 @@ venv/
 .env.*
 .ipynb_checkpoints/
 *.log
+
+# 模型权重、数据与压缩包
 *.pt
 *.pth
 *.npz
@@ -19,8 +22,12 @@ data/*
 **/data/*
 !**/data/source_index.json
 inputs/
+
+# 本地复跑结果
 rerun*/
 holdout_results/
 wheat599_results/
+
+# 编辑器配置
 .idea/
 .vscode/
