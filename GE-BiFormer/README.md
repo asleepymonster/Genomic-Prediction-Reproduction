@@ -1,6 +1,6 @@
 # GE-BiFormer · G2F 玉米产量
 
-[上游代码](https://github.com/Zhoushuchang-lab/GE-BiFormer/tree/6563b1209e0169b3264ffd9a2bb1f9a69a2d1080/algorithm) · [原始运行记录](EXPERIMENT.md) · [完整指标](results/metrics.csv)
+[上游代码](https://github.com/Zhoushuchang-lab/GE-BiFormer/tree/6563b1209e0169b3264ffd9a2bb1f9a69a2d1080/algorithm) · [原始运行记录](EXPERIMENT.md) · [完整指标](results/metrics.csv) · [测试集逐样本预测](results/test_predictions.csv)
 
 模型联合使用 2,425 个 SNP 和 654 个环境变量。CV1 单次随机划分共 93,722 条记录。验证损失选出的第 97 轮在测试集上的 PCC 为 0.7952，R² 为 0.6320。此处保留第 34 轮的记录作为中间结果。测试集含训练中见过的杂交种和环境，不能解释为跨环境泛化。
 
