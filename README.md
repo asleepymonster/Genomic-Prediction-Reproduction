@@ -7,9 +7,11 @@
 | [Mul-PheG2P](Mul-PheG2P/) | Wheat599 ENV1 · 五折平均，特征融合 / 预测值融合 | 0.1779 / 0.2838 | [分支对照](Mul-PheG2P/Wheat599/results/wheat599_env1_summary.csv) |
 | [Mul-PheG2P](Mul-PheG2P/) | Wheat2000 千粒重 · 一次留出 400 个品系 | 0.5017 | [测试指标](Mul-PheG2P/Wheat2000/results/test_metrics.csv) |
 | [RAGP](RAGP/) | Wheat599 ENV4 · 固定 15 轮 / 100 次调参 / 200 次调参后重拟合 | 0.5841 / 0.5810 / 0.6230 | [重拟合指标](RAGP/results/refit200/final_test/metrics.json) |
-| [GE-BiFormer](GE-BiFormer/) | G2F 玉米产量 · CV1 单次随机划分 | 0.7952 | [分组指标](GE-BiFormer/results/metrics.csv) |
+| [GE-BiFormer](GE-BiFormer/) | G2F 玉米产量 · CV1 单次随机划分 | 0.7952 | [训练、验证与测试指标](GE-BiFormer/results/metrics.csv) |
 
 ## 如何恢复实验
+
+[Mul-PheG2P 多性状预测](Mul-PheG2P/README.md) · [RAGP 小麦籽粒产量预测](RAGP/README.md) · [GE-BiFormer 玉米产量预测](GE-BiFormer/README.md)
 
 1. 进入相应模型目录查看 README，按实验各自的依赖创建独立 Python 环境。若仅查看结果，可直接打开 `results`。
 2. 在 [Releases](https://github.com/asleepymonster/Genomic-Prediction-Reproduction/releases) 中按模型查找实验包。将下载的文件按 [SHA256SUMS.txt](SHA256SUMS.txt) 的相对路径存放。用 `Get-FileHash 文件名 -Algorithm SHA256` 校对文件。
